@@ -1,0 +1,213 @@
+table _Measures
+	lineageTag: 48a8b7a5-357e-4568-84eb-17cb1894f3c0
+
+	/// Net sales after discount.
+	measure Revenue = SUM ( fact_orders[Revenue] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: c64726a1-f112-44bd-b160-1cf1f894f078
+
+	measure COGS = SUM ( fact_orders[COGS] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 63179bbb-e042-454c-a9a2-35eedd96d27d
+
+	measure 'Gross Profit' = SUM ( fact_orders[GrossProfit] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 0063f1ac-c758-49a2-997f-5dda595f1dcd
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%
+		displayFolder: 1. Financial
+		lineageTag: 4b5b301e-7bbe-42ad-8dc5-48020cad605a
+
+	measure 'Revenue LY' = CALCULATE ( [Revenue], DATEADD ( dim_date[Date], -1, YEAR ) )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: d74e99c6-a270-46bd-bd4f-0c84beddb65d
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1. Financial
+		lineageTag: f45a76dc-a2a0-44bd-961a-da2f29428064
+
+	/// Revenue on orders that were late or short-shipped (failed strict OTIF).
+	measure 'Revenue at Risk' = CALCULATE ( [Revenue], fact_orders[OTIF_Strict] = 0 )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 0469aef0-a17a-4ea6-b237-01f7dad49c37
+
+	measure 'Revenue at Risk %' = DIVIDE ( [Revenue at Risk], [Revenue] )
+		formatString: 0.0%
+		displayFolder: 1. Financial
+		lineageTag: b526f682-863a-4687-9f82-d0f27d59ddf1
+
+	measure 'Return Value' = SUM ( fact_orders[ReturnValue] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 0ddeb22f-b671-4c75-b47b-a1baa43ab49e
+
+	measure 'Waste Cost' = SUM ( fact_orders[WasteCost] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 0141fb2f-f02d-49de-b660-79154daa0c79
+
+	measure 'Expired Stock Value' = SUM ( fact_inventory[ExpiredValue] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: a28e98f9-8f2c-46b0-be79-fc5a23f85c13
+
+	/// Returns + order waste + expired warehouse stock.
+	measure 'Cost of Quality' = [Return Value] + [Waste Cost] + [Expired Stock Value]
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 8228aa41-81fe-4165-9f39-e6c351c0424b
+
+	measure 'Net Gross Profit' = SUM ( fact_orders[NetGrossProfit] )
+		formatString: \$#,0
+		displayFolder: 1. Financial
+		lineageTag: 2d88e4d0-c696-490e-a8d8-da967a47dfb5
+
+	measure Orders = COUNTROWS ( fact_orders )
+		formatString: #,0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 985ded6e-d350-47cb-9a6d-ae5fb6a3ba60
+
+	/// Source flag: on-time only.
+	measure 'OTIF % (Source)' = AVERAGE ( fact_orders[OTIF_Flag] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: d154cd59-0cfa-4d5f-98fa-c84849166466
+
+	/// On-time AND no stockout (in full).
+	measure 'OTIF % (Strict)' = AVERAGE ( fact_orders[OTIF_Strict] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 5ef1c5b3-647d-4ca9-8acd-8086d9a43afb
+
+	/// 95% target, shown only where orders exist.
+	measure 'OTIF Target' = IF ( NOT ISBLANK ( [Orders] ), 0.95 )
+		formatString: 0%
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 146bfeb1-96dc-4412-8901-378b96c8d0ce
+
+	measure 'OTIF Gap vs Target' = [OTIF % (Strict)] - [OTIF Target]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 7acf7e20-8ec5-493a-9c7e-bd34a1d4bbb8
+
+	measure 'Late Orders' = SUM ( fact_orders[IsLate] )
+		formatString: #,0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 9bcc7628-e456-469b-b49a-39df425039dd
+
+	measure 'Late Rate %' = DIVIDE ( [Late Orders], [Orders] )
+		formatString: 0.0%
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: e7abbf82-2b08-487c-a8af-b390f00468dc
+
+	measure 'Avg Days Late' = CALCULATE ( AVERAGE ( fact_orders[LateDays] ), fact_orders[IsLate] = 1 )
+		formatString: 0.0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 7e62f44e-e42f-4f95-8d06-3b57d772ffa4
+
+	measure 'Avg Lead Time (Days)' = AVERAGE ( fact_orders[LeadTimeDays] )
+		formatString: 0.0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: cae74b0a-bd06-4e4b-9b6d-c14d2b87ddea
+
+	measure 'Avg Planned Lead Time (Days)' = AVERAGE ( fact_orders[PlannedLeadDays] )
+		formatString: 0.0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: 4355e09f-dfc8-4fbb-8da9-dc7ada2b1996
+
+	/// Orders counted by ship date (inactive relationship).
+	measure 'Orders Shipped' = CALCULATE ( [Orders], USERELATIONSHIP ( fact_orders[ShipDate], dim_date[Date] ) )
+		formatString: #,0
+		displayFolder: 2. Delivery (OTIF)
+		lineageTag: ae443b1c-0aa0-43df-ae12-c787e1fa872b
+
+	measure 'Stockout Orders' = SUM ( fact_orders[StockoutFlag] )
+		formatString: #,0
+		displayFolder: 3. Quality & Incidents
+		lineageTag: bd24c46c-370a-4e5c-83a3-b495c4ec81b5
+
+	measure 'Stockout Rate %' = DIVIDE ( [Stockout Orders], [Orders] )
+		formatString: 0.0%
+		displayFolder: 3. Quality & Incidents
+		lineageTag: 1e6b1204-ce4f-4dbc-98bc-f82daf6171ff
+
+	measure 'Return Rate %' = DIVIDE ( SUM ( fact_orders[ReturnQty] ), SUM ( fact_orders[OrderQty] ) )
+		formatString: 0.00%
+		displayFolder: 3. Quality & Incidents
+		lineageTag: 7a02fa72-748f-408f-ba20-700e8a115d71
+
+	measure 'Waste Rate %' = DIVIDE ( SUM ( fact_orders[WasteQty] ), SUM ( fact_orders[OrderQty] ) )
+		formatString: 0.00%
+		displayFolder: 3. Quality & Incidents
+		lineageTag: be98cdbc-2dcd-44cc-ae5d-e57cbc1b7e1e
+
+	measure 'Quality Issue Rate %' = DIVIDE ( SUM ( fact_orders[QualityIssueFlag] ), [Orders] )
+		formatString: 0.0%
+		displayFolder: 3. Quality & Incidents
+		lineageTag: e330cb63-0175-417c-9efa-84104926bd54
+
+	measure 'Incident Rate %' = DIVIDE ( SUM ( fact_orders[HasIncident] ), [Orders] )
+		formatString: 0.0%
+		displayFolder: 3. Quality & Incidents
+		lineageTag: 28946c99-5f94-4606-80fb-72ce11abeb92
+
+	/// Share of SKU-warehouse-months with closing stock < 55% of reorder point.
+	measure 'Inventory Stockout Risk %' = AVERAGE ( fact_inventory[StockoutFlag] )
+		formatString: 0.0%
+		displayFolder: 4. Inventory
+		lineageTag: b5b2a210-e37b-4ce8-be29-9647653a1992
+
+	measure 'Below Reorder Point %' = AVERAGE ( fact_inventory[BelowReorderFlag] )
+		formatString: 0.0%
+		displayFolder: 4. Inventory
+		lineageTag: 08ecdcb4-20eb-46f7-b566-f9d3e5fe469c
+
+	/// Inbound units / outbound units. Below 1 = stock is being drawn down.
+	measure 'Replenishment Ratio' = DIVIDE ( SUM ( fact_inventory[ReceivedQty] ), SUM ( fact_inventory[ShippedQty] ) )
+		formatString: 0.00
+		displayFolder: 4. Inventory
+		lineageTag: 03a55b4d-ea4b-4d35-9e07-b967705458e4
+
+	measure 'Expired Units' = SUM ( fact_inventory[ExpiredQty] )
+		formatString: #,0
+		displayFolder: 4. Inventory
+		lineageTag: 252bafb9-0271-4fdd-a6d7-fc776fa2a75f
+
+	measure 'OTIF Color' = SWITCH ( TRUE (), [OTIF % (Strict)] >= 0.95, "#15803D", [OTIF % (Strict)] >= 0.90, "#D97706", "#B91C1C" )
+		displayFolder: 5. UI Helpers
+		lineageTag: 7e8d0eb8-e253-4789-bf31-b1e25d485e1b
+
+	measure 'Selected Supplier' = SELECTEDVALUE ( dim_supplier[SupplierName], "All suppliers" )
+		displayFolder: 5. UI Helpers
+		lineageTag: 26798e25-ea3e-4bbb-8b9d-5bab34079610
+
+	measure 'Drill Title' = "Supplier Scorecard  |  " & [Selected Supplier] & "  (" & SELECTEDVALUE ( dim_supplier[RiskTier], "-" ) & " risk)"
+		displayFolder: 5. UI Helpers
+		lineageTag: 2da40959-02ba-40fb-90d3-64b01d129a5c
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: 0137f234-843c-4044-a5d7-41bbb8e4c0fb
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

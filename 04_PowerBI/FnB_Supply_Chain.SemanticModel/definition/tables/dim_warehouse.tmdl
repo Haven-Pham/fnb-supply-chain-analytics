@@ -1,0 +1,66 @@
+table dim_warehouse
+	lineageTag: 796f0173-534b-4332-9b85-8aa00055dd7a
+
+	column WarehouseID
+		dataType: string
+		isKey
+		lineageTag: fe0a1b38-edf7-4d67-8344-654b33d01d3e
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 61b3ab21-115d-4c2d-b1b8-e3bf4cd7dd98
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 34fce239-5692-4821-b3a1-46353d037abc
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseRegion
+		dataType: string
+		lineageTag: 3165d324-cb21-4425-a29a-1e6b12d48f40
+		summarizeBy: none
+		sourceColumn: WarehouseRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityPallets
+		dataType: int64
+		formatString: 0
+		lineageTag: 9029f3f5-5737-41f4-b29a-80df16384997
+		summarizeBy: none
+		sourceColumn: CapacityPallets
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdStorageFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 85915998-92a0-4692-b2a6-8b145d35e4ac
+		summarizeBy: none
+		sourceColumn: ColdStorageFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_warehouse.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"WarehouseID", type text}, {"WarehouseName", type text}, {"Country", type text}, {"WarehouseRegion", type text}, {"CapacityPallets", Int64.Type}, {"ColdStorageFlag", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

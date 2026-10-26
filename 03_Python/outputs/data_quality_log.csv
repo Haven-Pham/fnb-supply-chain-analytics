@@ -1,0 +1,33 @@
+Table,Check,Result,Action
+Fact_Orders,Missing values,0 nulls,None needed
+Dim_Channel,Missing values,0 nulls,None needed
+Inventory_Snapshots,Missing values,0 nulls,None needed
+Dim_Product,Missing values,0 nulls,None needed
+Dim_Supplier,Missing values,0 nulls,None needed
+Dim_Customer,Missing values,0 nulls,None needed
+Dim_Warehouse,Missing values,0 nulls,None needed
+Dim_Date,Missing values,0 nulls,None needed
+Fact_Orders,Duplicate key ['OrderID'],0 duplicates,None needed
+Inventory_Snapshots,"Duplicate key ['SnapshotMonth', 'ProductID', 'WarehouseID']",0 duplicates,None needed
+Dim_Product,Duplicate key ['ProductID'],0 duplicates,None needed
+Dim_Supplier,Duplicate key ['SupplierID'],0 duplicates,None needed
+Dim_Customer,Duplicate key ['CustomerID'],0 duplicates,None needed
+Dim_Warehouse,Duplicate key ['WarehouseID'],0 duplicates,None needed
+Dim_Date,Duplicate key ['Date'],0 duplicates,None needed
+Dim_Channel,Duplicate key ['Channel'],2196 duplicates,De-duplicate
+Fact_Orders,Orphan ProductID,0 orphans,None needed
+Fact_Orders,Orphan CustomerID,0 orphans,None needed
+Fact_Orders,Orphan SupplierID,0 orphans,None needed
+Fact_Orders,Orphan WarehouseID,0 orphans,None needed
+Inventory_Snapshots,Orphan Product/Warehouse,0 orphans,None needed
+Fact_Orders,Revenue = Qty x Price x (1 - Discount),0 violations,None needed
+Fact_Orders,COGS = Qty x UnitCost,0 violations,None needed
+Fact_Orders,GrossProfit = Revenue - COGS,0 violations,None needed
+Fact_Orders,ShipDate >= OrderDate,0 violations,None needed
+Fact_Orders,"LateDays = max(ShipDate - RequiredDate, 0)",0 violations,None needed
+Fact_Orders,ReturnQty / WasteQty <= OrderQty,0 violations,None needed
+Fact_Orders,No negative quantities / amounts,0 violations,None needed
+Fact_Orders,OTIF_Flag = 1 while StockoutFlag = 1,69 rows,Keep source flag; add strict OTIF_Strict = on-time AND no stockout
+Dim_Date,Covers all fact dates,54 Ship/Required dates fall in Jan-2026 (outside calendar),Extend Dim_Date to 2026-01-31
+Inventory_Snapshots,Closing = Opening + Received - Shipped,0 violations,None needed
+Inventory_Snapshots,Opening = prior month Closing (continuity),4826 breaks,Treat each month as an independent snapshot; do NOT sum stock across months

@@ -1,0 +1,72 @@
+table dim_customer
+	lineageTag: e3c83130-a34f-45d9-95ee-368818ed9b35
+
+	column CustomerID
+		dataType: string
+		isKey
+		lineageTag: 0a8d0f76-8c1d-4859-9c60-23540fe21d96
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: ddd2f83f-3437-4d8d-a17c-7ab66ef1c264
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerSegment
+		dataType: string
+		lineageTag: 7dda85c7-e09e-4b3d-81c3-2e7b5b1578f7
+		summarizeBy: none
+		sourceColumn: CustomerSegment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: cd2871cb-68a5-4d44-b177-52e7fff0b234
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 570c9189-587d-4a1b-90c2-9fb4231e6546
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRegion
+		dataType: string
+		lineageTag: 8b56ed59-3f9e-4728-97e2-aa5d5bf0d0ed
+		summarizeBy: none
+		sourceColumn: SalesRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: string
+		lineageTag: 501f8dfe-7ef6-4c14-a0d4-80644b8acd02
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_customer.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"CustomerID", type text}, {"CustomerName", type text}, {"CustomerSegment", type text}, {"Country", type text}, {"City", type text}, {"SalesRegion", type text}, {"Priority", type text}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

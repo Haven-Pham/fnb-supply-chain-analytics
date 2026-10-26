@@ -1,0 +1,6 @@
+/// Folder that holds the processed CSV files. Change this to your local path, then Refresh.
+expression DataFolder = "G:\My Drive\HAVEN PORTFOLIO\01_PROJECTS\Project\Buổi 10-11_ Case Study tổng hợp\Project 1 - FnB Supply Chain Analytics\02_Data\processed\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: ca1311ff-4da8-40c6-92f4-cca6dd0866e7
+
+	annotation PBI_ResultType = Text
+

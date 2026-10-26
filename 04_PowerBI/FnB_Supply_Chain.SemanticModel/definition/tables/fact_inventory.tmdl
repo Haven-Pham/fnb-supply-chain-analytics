@@ -1,0 +1,144 @@
+/// Monthly inventory snapshot per product x warehouse (5,040 rows).
+table fact_inventory
+	lineageTag: 5c945c3a-b485-4f61-8edc-a78c60ef3e2c
+
+	column SnapshotMonth
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 411600f9-48ba-4083-8d56-7ab6847c2f8a
+		summarizeBy: none
+		sourceColumn: SnapshotMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductID
+		dataType: string
+		isHidden
+		lineageTag: c901ede8-9699-48a5-bfcd-050b2f7b76d0
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		isHidden
+		lineageTag: 3deaf8f3-3a3c-4ac6-a591-bc844dcfbff4
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningStock
+		dataType: int64
+		formatString: 0
+		lineageTag: b4a40ec3-886b-40ef-a12f-5dc45ff1c164
+		summarizeBy: sum
+		sourceColumn: OpeningStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 61ce22f6-40c0-4f00-a7b7-a9e39e6e9b8a
+		summarizeBy: sum
+		sourceColumn: ReceivedQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippedQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 79915865-786b-452e-a247-16adc306d581
+		summarizeBy: sum
+		sourceColumn: ShippedQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClosingStock
+		dataType: int64
+		formatString: 0
+		lineageTag: 332a9dcc-3aa9-4bc5-a517-186bce3b539c
+		summarizeBy: sum
+		sourceColumn: ClosingStock
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReorderPoint
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a963d08-cabc-42c9-a203-2fba504967ba
+		summarizeBy: sum
+		sourceColumn: ReorderPoint
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eeb52ac-e167-4342-b180-076035c0d479
+		summarizeBy: sum
+		sourceColumn: StockoutFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredQty
+		dataType: int64
+		formatString: 0
+		lineageTag: c6fc1a78-8512-4107-bcd9-157aa9b7e43a
+		summarizeBy: sum
+		sourceColumn: ExpiredQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column BelowReorderFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: d80ea93c-cb73-4900-ae34-7c5e1b58932b
+		summarizeBy: sum
+		sourceColumn: BelowReorderFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoverRatio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 99a4f5b4-faaa-48af-b8b1-06d65fca1726
+		summarizeBy: sum
+		sourceColumn: CoverRatio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReplenishRatio
+		dataType: double
+		formatString: 0.00
+		lineageTag: ec6feffd-7259-45b9-a5b7-eb8861581651
+		summarizeBy: sum
+		sourceColumn: ReplenishRatio
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredValue
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: fe82ac1d-c623-4659-9657-46b867bd27fc
+		summarizeBy: sum
+		sourceColumn: ExpiredValue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_inventory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_inventory.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"SnapshotMonth", type date}, {"ProductID", type text}, {"WarehouseID", type text}, {"OpeningStock", Int64.Type}, {"ReceivedQty", Int64.Type}, {"ShippedQty", Int64.Type}, {"ClosingStock", Int64.Type}, {"ReorderPoint", Int64.Type}, {"StockoutFlag", Int64.Type}, {"ExpiredQty", Int64.Type}, {"BelowReorderFlag", Int64.Type}, {"CoverRatio", type number}, {"ReplenishRatio", type number}, {"ExpiredValue", type number}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

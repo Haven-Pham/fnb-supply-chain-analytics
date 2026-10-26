@@ -1,0 +1,833 @@
+{
+  "overall": {
+    "Orders": 2200.0,
+    "Revenue": 605608.8300000001,
+    "Gross Profit": 208348.09,
+    "Gross Margin %": 0.3440307995509246,
+    "OTIF % (source)": 0.9254545454545454,
+    "OTIF % (strict)": 0.894090909090909,
+    "Late Orders": 164.0,
+    "Avg Days Late (late orders)": 1.9451219512195121,
+    "Stockout Orders": 75.0,
+    "Stockout Rate": 0.03409090909090909,
+    "Return Rate (units)": 0.0017659569567186984,
+    "Waste Rate (units)": 0.0023264563386337636,
+    "Quality Issue Rate": 0.02772727272727273,
+    "Incident Rate": 0.19363636363636363
+  },
+  "by_year": {
+    "2024": {
+      "Orders": 1105.0,
+      "Revenue": 307203.04,
+      "Gross Profit": 105392.65000000001,
+      "Gross Margin %": 0.34307163757233655,
+      "OTIF % (source)": 0.9357466063348416,
+      "OTIF % (strict)": 0.9104072398190045,
+      "Late Orders": 71.0,
+      "Avg Days Late (late orders)": 1.9154929577464788,
+      "Stockout Orders": 31.0,
+      "Stockout Rate": 0.028054298642533938,
+      "Return Rate (units)": 0.0018344398817975976,
+      "Waste Rate (units)": 0.0028245768891276817,
+      "Quality Issue Rate": 0.024434389140271493,
+      "Incident Rate": 0.18099547511312217
+    },
+    "2025": {
+      "Orders": 1095.0,
+      "Revenue": 298405.79000000004,
+      "Gross Profit": 102955.44,
+      "Gross Margin %": 0.3450182384195695,
+      "OTIF % (source)": 0.915068493150685,
+      "OTIF % (strict)": 0.8776255707762557,
+      "Late Orders": 93.0,
+      "Avg Days Late (late orders)": 1.967741935483871,
+      "Stockout Orders": 44.0,
+      "Stockout Rate": 0.04018264840182648,
+      "Return Rate (units)": 0.0016974277441108474,
+      "Waste Rate (units)": 0.0018279991090424511,
+      "Quality Issue Rate": 0.031050228310502283,
+      "Incident Rate": 0.20639269406392693
+    }
+  },
+  "revenue_yoy": -0.028636598127414148,
+  "impact": {
+    "Revenue on non-OTIF (strict) orders": 63963.25,
+    "share of total revenue": 0.10561809344820813,
+    "Gross profit on non-OTIF orders": 21776.460000000003,
+    "Revenue reversed by returns": 1052.72,
+    "Cost of order-level waste": 877.6800000000001,
+    "Value of expired warehouse stock": 12695.38,
+    "Total direct cost of quality": 14625.779999999999,
+    "Direct cost of quality as % of GP": 0.07019877168060432
+  },
+  "promo_gp_gap": 4165.937768193199,
+  "promo": [
+    {
+      "PromoFlag": 0,
+      "Orders": 1901,
+      "Revenue": 528079.58,
+      "GP": 185308.26,
+      "AvgDiscount": 0.038527091004734344,
+      "AvgQty": 117.02261967385587,
+      "OTIF": 0.8953182535507628,
+      "GM%": 0.3509097246290039
+    },
+    {
+      "PromoFlag": 1,
+      "Orders": 299,
+      "Revenue": 77529.25,
+      "GP": 23039.83,
+      "AvgDiscount": 0.11872909698996656,
+      "AvgQty": 127.1638795986622,
+      "OTIF": 0.8862876254180602,
+      "GM%": 0.2971759690697382
+    }
+  ],
+  "inventory": {
+    "SKU-warehouse-months": 5040.0,
+    "Flagged stockout-risk": 0.23015873015873015,
+    "Closing below reorder point": 0.6928571428571428,
+    "Inbound / outbound (replenish ratio)": 0.6079560621372803,
+    "Expired units": 8177.0,
+    "Expired value ($)": 12695.38,
+    "Dairy share of expired value": 0.8620734471910255
+  },
+  "otif_scenario_after": 0.93517745017745,
+  "high_risk_late_share": 0.5487804878048781,
+  "high_risk_order_share": 0.2636363636363636,
+  "quarterly": [
+    {
+      "Q": "2024Q1",
+      "OTIF_Strict": 0.9315068493150684,
+      "Late": 16,
+      "Stockouts": 4
+    },
+    {
+      "Q": "2024Q2",
+      "OTIF_Strict": 0.9304029304029304,
+      "Late": 12,
+      "Stockouts": 7
+    },
+    {
+      "Q": "2024Q3",
+      "OTIF_Strict": 0.8773234200743495,
+      "Late": 22,
+      "Stockouts": 13
+    },
+    {
+      "Q": "2024Q4",
+      "OTIF_Strict": 0.9003690036900369,
+      "Late": 21,
+      "Stockouts": 7
+    },
+    {
+      "Q": "2025Q1",
+      "OTIF_Strict": 0.921146953405018,
+      "Late": 17,
+      "Stockouts": 5
+    },
+    {
+      "Q": "2025Q2",
+      "OTIF_Strict": 0.8565573770491803,
+      "Late": 27,
+      "Stockouts": 9
+    },
+    {
+      "Q": "2025Q3",
+      "OTIF_Strict": 0.8327137546468402,
+      "Late": 27,
+      "Stockouts": 19
+    },
+    {
+      "Q": "2025Q4",
+      "OTIF_Strict": 0.8943894389438944,
+      "Late": 22,
+      "Stockouts": 11
+    }
+  ],
+  "supplier": [
+    {
+      "SupplierName": "Value Foods Wholesale",
+      "Orders": 442,
+      "Revenue": 112215.87,
+      "GrossProfit": 39303.64,
+      "OTIF_Strict": 0.7850678733031674,
+      "LateRate": 0.14705882352941177,
+      "StockoutRate": 0.07918552036199095,
+      "QualityRate": 0.042986425339366516,
+      "CostOfIssues": 329.04,
+      "GM%": 0.3502502809985789,
+      "Return+Waste Rate": 0.003120551844957845,
+      "RiskTier": "High",
+      "ReliabilityPct": 0.8,
+      "PlannedLeadTimeDays": 12,
+      "SPI": 18.0
+    },
+    {
+      "SupplierName": "Eastern Frozen Logistics",
+      "Orders": 138,
+      "Revenue": 66382.31,
+      "GrossProfit": 23229.73,
+      "OTIF_Strict": 0.8188405797101449,
+      "LateRate": 0.18115942028985507,
+      "StockoutRate": 0.007246376811594203,
+      "QualityRate": 0.050724637681159424,
+      "CostOfIssues": 170.34,
+      "GM%": 0.3499385604387675,
+      "Return+Waste Rate": 0.0032430370087752768,
+      "RiskTier": "High",
+      "ReliabilityPct": 0.83,
+      "PlannedLeadTimeDays": 11,
+      "SPI": 41.0
+    },
+    {
+      "SupplierName": "Nordic Dairy Group",
+      "Orders": 248,
+      "Revenue": 67974.92,
+      "GrossProfit": 23097.82,
+      "OTIF_Strict": 0.907258064516129,
+      "LateRate": 0.07661290322580645,
+      "StockoutRate": 0.016129032258064516,
+      "QualityRate": 0.04032258064516129,
+      "CostOfIssues": 312.20000000000005,
+      "GM%": 0.3397991494510034,
+      "Return+Waste Rate": 0.006575673562237862,
+      "RiskTier": "Medium",
+      "ReliabilityPct": 0.89,
+      "PlannedLeadTimeDays": 6,
+      "SPI": 57.0
+    },
+    {
+      "SupplierName": "Local Bakery Network",
+      "Orders": 331,
+      "Revenue": 56016.06,
+      "GrossProfit": 18859.55,
+      "OTIF_Strict": 0.918429003021148,
+      "LateRate": 0.0513595166163142,
+      "StockoutRate": 0.030211480362537766,
+      "QualityRate": 0.01812688821752266,
+      "CostOfIssues": 413.0,
+      "GM%": 0.3366811232350151,
+      "Return+Waste Rate": 0.009916418756197762,
+      "RiskTier": "Medium",
+      "ReliabilityPct": 0.88,
+      "PlannedLeadTimeDays": 2,
+      "SPI": 63.0
+    },
+    {
+      "SupplierName": "Premium Beverage Imports",
+      "Orders": 202,
+      "Revenue": 48902.34,
+      "GrossProfit": 17799.44,
+      "OTIF_Strict": 0.900990099009901,
+      "LateRate": 0.0594059405940594,
+      "StockoutRate": 0.039603960396039604,
+      "QualityRate": 0.01485148514851485,
+      "CostOfIssues": 54.25,
+      "GM%": 0.3639793106014968,
+      "Return+Waste Rate": 0.0012553537143701078,
+      "RiskTier": "Medium",
+      "ReliabilityPct": 0.9,
+      "PlannedLeadTimeDays": 10,
+      "SPI": 76.0
+    },
+    {
+      "SupplierName": "Baltic Fresh Co",
+      "Orders": 418,
+      "Revenue": 104539.59,
+      "GrossProfit": 36036.38,
+      "OTIF_Strict": 0.937799043062201,
+      "LateRate": 0.03349282296650718,
+      "StockoutRate": 0.028708133971291867,
+      "QualityRate": 0.019138755980861243,
+      "CostOfIssues": 237.89,
+      "GM%": 0.34471514571656536,
+      "Return+Waste Rate": 0.0026224818214328287,
+      "RiskTier": "Low",
+      "ReliabilityPct": 0.96,
+      "PlannedLeadTimeDays": 5,
+      "SPI": 78.0
+    },
+    {
+      "SupplierName": "Mediterranean Foods",
+      "Orders": 173,
+      "Revenue": 78948.99,
+      "GrossProfit": 25897.26,
+      "OTIF_Strict": 0.9479768786127167,
+      "LateRate": 0.046242774566473986,
+      "StockoutRate": 0.005780346820809248,
+      "QualityRate": 0.023121387283236993,
+      "CostOfIssues": 250.67999999999998,
+      "GM%": 0.32802522236193266,
+      "Return+Waste Rate": 0.0037002775208140612,
+      "RiskTier": "Medium",
+      "ReliabilityPct": 0.91,
+      "PlannedLeadTimeDays": 9,
+      "SPI": 78.0
+    },
+    {
+      "SupplierName": "Global Snacks Ltd",
+      "Orders": 248,
+      "Revenue": 70628.75,
+      "GrossProfit": 24124.27,
+      "OTIF_Strict": 0.967741935483871,
+      "LateRate": 0.016129032258064516,
+      "StockoutRate": 0.016129032258064516,
+      "QualityRate": 0.016129032258064516,
+      "CostOfIssues": 163.0,
+      "GM%": 0.34156444790542095,
+      "Return+Waste Rate": 0.0023943614474083567,
+      "RiskTier": "Low",
+      "ReliabilityPct": 0.95,
+      "PlannedLeadTimeDays": 7,
+      "SPI": 89.0
+    }
+  ],
+  "warehouse": [
+    {
+      "WarehouseName": "Riga Central DC",
+      "Orders": 490,
+      "Revenue": 131878.69,
+      "GrossProfit": 45071.58,
+      "OTIF_Strict": 0.8673469387755102,
+      "LateRate": 0.10204081632653061,
+      "StockoutRate": 0.03469387755102041,
+      "QualityRate": 0.0326530612244898,
+      "CostOfIssues": 401.45,
+      "GM%": 0.34176545126434,
+      "Return+Waste Rate": 0.004263600176912871
+    },
+    {
+      "WarehouseName": "Vilnius DC",
+      "Orders": 492,
+      "Revenue": 137560.28,
+      "GrossProfit": 47460.12,
+      "OTIF_Strict": 0.8841463414634146,
+      "LateRate": 0.06707317073170732,
+      "StockoutRate": 0.04878048780487805,
+      "QualityRate": 0.028455284552845527,
+      "CostOfIssues": 341.84000000000003,
+      "GM%": 0.34501325527979443,
+      "Return+Waste Rate": 0.0030604825755398118
+    },
+    {
+      "WarehouseName": "Tallinn Cross-Dock",
+      "Orders": 467,
+      "Revenue": 117414.56,
+      "GrossProfit": 39786.23,
+      "OTIF_Strict": 0.8907922912205567,
+      "LateRate": 0.08137044967880086,
+      "StockoutRate": 0.029978586723768737,
+      "QualityRate": 0.02569593147751606,
+      "CostOfIssues": 339.86,
+      "GM%": 0.3388526090801686,
+      "Return+Waste Rate": 0.004088437264319454
+    },
+    {
+      "WarehouseName": "Warsaw Hub",
+      "Orders": 267,
+      "Revenue": 60438.55,
+      "GrossProfit": 20757.52,
+      "OTIF_Strict": 0.9026217228464419,
+      "LateRate": 0.07865168539325842,
+      "StockoutRate": 0.02247191011235955,
+      "QualityRate": 0.018726591760299626,
+      "CostOfIssues": 186.37,
+      "GM%": 0.3434483454682483,
+      "Return+Waste Rate": 0.003672633084625198
+    },
+    {
+      "WarehouseName": "Berlin Export Hub",
+      "Orders": 484,
+      "Revenue": 158316.75,
+      "GrossProfit": 55272.64,
+      "OTIF_Strict": 0.9297520661157025,
+      "LateRate": 0.045454545454545456,
+      "StockoutRate": 0.028925619834710745,
+      "QualityRate": 0.028925619834710745,
+      "CostOfIssues": 660.88,
+      "GM%": 0.3491269243462868,
+      "Return+Waste Rate": 0.005002698248326357
+    }
+  ],
+  "channel": [
+    {
+      "Channel": "Distributor",
+      "Orders": 436,
+      "Revenue": 116896.85,
+      "GrossProfit": 40998.28,
+      "OTIF_Strict": 0.8876146788990825,
+      "LateRate": 0.08027522935779817,
+      "StockoutRate": 0.03669724770642202,
+      "QualityRate": 0.022935779816513763,
+      "CostOfIssues": 377.66,
+      "GM%": 0.35072185435279046,
+      "Return+Waste Rate": 0.003952090978747429
+    },
+    {
+      "Channel": "E-commerce",
+      "Orders": 349,
+      "Revenue": 95145.41,
+      "GrossProfit": 33156.34,
+      "OTIF_Strict": 0.8911174785100286,
+      "LateRate": 0.06876790830945559,
+      "StockoutRate": 0.04011461318051576,
+      "QualityRate": 0.017191977077363897,
+      "CostOfIssues": 343.94,
+      "GM%": 0.34848070968426115,
+      "Return+Waste Rate": 0.004583042741855136
+    },
+    {
+      "Channel": "Retail",
+      "Orders": 939,
+      "Revenue": 252984.58,
+      "GrossProfit": 83695.38,
+      "OTIF_Strict": 0.8945686900958466,
+      "LateRate": 0.07454739084132056,
+      "StockoutRate": 0.03407880724174654,
+      "QualityRate": 0.03194888178913738,
+      "CostOfIssues": 827.48,
+      "GM%": 0.33083194240534347,
+      "Return+Waste Rate": 0.004019068044804498
+    },
+    {
+      "Channel": "HoReCa",
+      "Orders": 476,
+      "Revenue": 140581.99,
+      "GrossProfit": 50498.09,
+      "OTIF_Strict": 0.9012605042016807,
+      "LateRate": 0.07352941176470588,
+      "StockoutRate": 0.0273109243697479,
+      "QualityRate": 0.031512605042016806,
+      "CostOfIssues": 381.32000000000005,
+      "GM%": 0.35920739207063435,
+      "Return+Waste Rate": 0.004015459519148723
+    }
+  ],
+  "category": [
+    {
+      "Category": "Bakery",
+      "Orders": 331,
+      "StockoutRate": 0.030211480362537766,
+      "QualityRate": 0.01812688821752266,
+      "ReturnUnits": 48,
+      "WasteUnits": 302,
+      "Units": 35295,
+      "ReturnValue": 82.78,
+      "WasteCost": 330.21999999999997,
+      "ShelfLife": 15.157099697885196,
+      "ReturnRate": 0.0013599660008499787,
+      "WasteRate": 0.008556452755347783
+    },
+    {
+      "Category": "Dairy",
+      "Orders": 462,
+      "StockoutRate": 0.017316017316017316,
+      "QualityRate": 0.032467532467532464,
+      "ReturnUnits": 73,
+      "WasteUnits": 207,
+      "Units": 52287,
+      "ReturnValue": 177.54,
+      "WasteCost": 303.77,
+      "ShelfLife": 31.746753246753247,
+      "ReturnRate": 0.0013961405320634193,
+      "WasteRate": 0.003958919042974353
+    },
+    {
+      "Category": "Frozen",
+      "Orders": 311,
+      "StockoutRate": 0.006430868167202572,
+      "QualityRate": 0.03536977491961415,
+      "ReturnUnits": 48,
+      "WasteUnits": 75,
+      "Units": 35184,
+      "ReturnValue": 199.63,
+      "WasteCost": 221.39,
+      "ShelfLife": 373.5852090032154,
+      "ReturnRate": 0.001364256480218281,
+      "WasteRate": 0.002131650750341064
+    },
+    {
+      "Category": "Beverages",
+      "Orders": 614,
+      "StockoutRate": 0.04723127035830619,
+      "QualityRate": 0.02280130293159609,
+      "ReturnUnits": 153,
+      "WasteUnits": 22,
+      "Units": 82415,
+      "ReturnValue": 281.38,
+      "WasteCost": 22.3,
+      "ShelfLife": 191.03257328990227,
+      "ReturnRate": 0.0018564581690226293,
+      "WasteRate": 0.00026694169750652186
+    },
+    {
+      "Category": "Snacks",
+      "Orders": 482,
+      "StockoutRate": 0.05394190871369295,
+      "QualityRate": 0.03112033195020747,
+      "ReturnUnits": 138,
+      "WasteUnits": 0,
+      "Units": 55301,
+      "ReturnValue": 311.39,
+      "WasteCost": 0.0,
+      "ShelfLife": 251.2136929460581,
+      "ReturnRate": 0.0024954340789497477,
+      "WasteRate": 0.0
+    }
+  ],
+  "inv_heat": [
+    {
+      "WarehouseName": "Berlin Export Hub",
+      "Bakery": 0.22916666666666666,
+      "Beverages": 0.24305555555555555,
+      "Dairy": 0.1712962962962963,
+      "Frozen": 0.2708333333333333,
+      "Snacks": 0.23148148148148148
+    },
+    {
+      "WarehouseName": "Riga Central DC",
+      "Bakery": 0.2013888888888889,
+      "Beverages": 0.2708333333333333,
+      "Dairy": 0.24537037037037038,
+      "Frozen": 0.2361111111111111,
+      "Snacks": 0.2175925925925926
+    },
+    {
+      "WarehouseName": "Tallinn Cross-Dock",
+      "Bakery": 0.20833333333333334,
+      "Beverages": 0.2638888888888889,
+      "Dairy": 0.24074074074074073,
+      "Frozen": 0.2222222222222222,
+      "Snacks": 0.2037037037037037
+    },
+    {
+      "WarehouseName": "Vilnius DC",
+      "Bakery": 0.1736111111111111,
+      "Beverages": 0.2048611111111111,
+      "Dairy": 0.26851851851851855,
+      "Frozen": 0.2013888888888889,
+      "Snacks": 0.19907407407407407
+    },
+    {
+      "WarehouseName": "Warsaw Hub",
+      "Bakery": 0.2569444444444444,
+      "Beverages": 0.2638888888888889,
+      "Dairy": 0.21296296296296297,
+      "Frozen": 0.2013888888888889,
+      "Snacks": 0.25
+    }
+  ],
+  "late_by_wh_tier": [
+    {
+      "WarehouseName": "Berlin Export Hub",
+      "High": 0.08620689655172414,
+      "Low": 0.00625,
+      "Medium": 0.052884615384615384
+    },
+    {
+      "WarehouseName": "Riga Central DC",
+      "High": 0.2426470588235294,
+      "Low": 0.029850746268656716,
+      "Medium": 0.05909090909090909
+    },
+    {
+      "WarehouseName": "Tallinn Cross-Dock",
+      "High": 0.14728682170542637,
+      "Low": 0.0425531914893617,
+      "Medium": 0.06598984771573604
+    },
+    {
+      "WarehouseName": "Vilnius DC",
+      "High": 0.14285714285714285,
+      "Low": 0.0273972602739726,
+      "Medium": 0.05
+    },
+    {
+      "WarehouseName": "Warsaw Hub",
+      "High": 0.136986301369863,
+      "Low": 0.03529411764705882,
+      "Medium": 0.07339449541284404
+    }
+  ],
+  "late_share_1_3_days": 0.8780487804878049,
+  "dow": [
+    {
+      "OrderDayName": "Monday",
+      "OTIF_Strict": 0.8902439024390244,
+      "Orders": 328
+    },
+    {
+      "OrderDayName": "Tuesday",
+      "OTIF_Strict": 0.9137380191693291,
+      "Orders": 313
+    },
+    {
+      "OrderDayName": "Wednesday",
+      "OTIF_Strict": 0.8680981595092024,
+      "Orders": 326
+    },
+    {
+      "OrderDayName": "Thursday",
+      "OTIF_Strict": 0.8943894389438944,
+      "Orders": 303
+    },
+    {
+      "OrderDayName": "Friday",
+      "OTIF_Strict": 0.89,
+      "Orders": 300
+    },
+    {
+      "OrderDayName": "Saturday",
+      "OTIF_Strict": 0.9169329073482428,
+      "Orders": 313
+    },
+    {
+      "OrderDayName": "Sunday",
+      "OTIF_Strict": 0.886435331230284,
+      "Orders": 317
+    }
+  ],
+  "monthly": [
+    {
+      "OrderMonth": "2024-01",
+      "Orders": 79,
+      "OTIF": 0.9620253164556962,
+      "OTIF_Strict": 0.9493670886075949,
+      "LateOrders": 3,
+      "Revenue": 20803.52,
+      "GrossProfit": 7042.65,
+      "OTIF_Strict_3M": null
+    },
+    {
+      "OrderMonth": "2024-02",
+      "Orders": 89,
+      "OTIF": 0.9101123595505618,
+      "OTIF_Strict": 0.8764044943820225,
+      "LateOrders": 8,
+      "Revenue": 25990.13,
+      "GrossProfit": 8871.92,
+      "OTIF_Strict_3M": null
+    },
+    {
+      "OrderMonth": "2024-03",
+      "Orders": 124,
+      "OTIF": 0.9596774193548387,
+      "OTIF_Strict": 0.9596774193548387,
+      "LateOrders": 5,
+      "Revenue": 36546.77,
+      "GrossProfit": 12556.52,
+      "OTIF_Strict_3M": 0.9284830007814854
+    },
+    {
+      "OrderMonth": "2024-04",
+      "Orders": 82,
+      "OTIF": 0.9878048780487805,
+      "OTIF_Strict": 0.9878048780487805,
+      "LateOrders": 1,
+      "Revenue": 21495.21,
+      "GrossProfit": 7424.83,
+      "OTIF_Strict_3M": 0.9412955972618806
+    },
+    {
+      "OrderMonth": "2024-05",
+      "Orders": 106,
+      "OTIF": 0.9622641509433962,
+      "OTIF_Strict": 0.9150943396226415,
+      "LateOrders": 4,
+      "Revenue": 28049.35,
+      "GrossProfit": 9709.01,
+      "OTIF_Strict_3M": 0.954192212342087
+    },
+    {
+      "OrderMonth": "2024-06",
+      "Orders": 85,
+      "OTIF": 0.9176470588235294,
+      "OTIF_Strict": 0.8941176470588236,
+      "LateOrders": 7,
+      "Revenue": 23764.190000000002,
+      "GrossProfit": 8352.38,
+      "OTIF_Strict_3M": 0.9323389549100818
+    },
+    {
+      "OrderMonth": "2024-07",
+      "Orders": 75,
+      "OTIF": 0.9333333333333333,
+      "OTIF_Strict": 0.88,
+      "LateOrders": 5,
+      "Revenue": 21942.94,
+      "GrossProfit": 7588.45,
+      "OTIF_Strict_3M": 0.8964039955604882
+    },
+    {
+      "OrderMonth": "2024-08",
+      "Orders": 104,
+      "OTIF": 0.9038461538461539,
+      "OTIF_Strict": 0.875,
+      "LateOrders": 10,
+      "Revenue": 29606.42,
+      "GrossProfit": 9763.47,
+      "OTIF_Strict_3M": 0.8830392156862746
+    },
+    {
+      "OrderMonth": "2024-09",
+      "Orders": 90,
+      "OTIF": 0.9222222222222223,
+      "OTIF_Strict": 0.8777777777777778,
+      "LateOrders": 7,
+      "Revenue": 22694.67,
+      "GrossProfit": 7625.5599999999995,
+      "OTIF_Strict_3M": 0.8775925925925927
+    },
+    {
+      "OrderMonth": "2024-10",
+      "Orders": 79,
+      "OTIF": 0.8987341772151899,
+      "OTIF_Strict": 0.8734177215189873,
+      "LateOrders": 8,
+      "Revenue": 20501.07,
+      "GrossProfit": 7189.7,
+      "OTIF_Strict_3M": 0.8753984997655883
+    },
+    {
+      "OrderMonth": "2024-11",
+      "Orders": 97,
+      "OTIF": 0.9484536082474226,
+      "OTIF_Strict": 0.9175257731958762,
+      "LateOrders": 5,
+      "Revenue": 28633.91,
+      "GrossProfit": 10307.59,
+      "OTIF_Strict_3M": 0.8895737574975472
+    },
+    {
+      "OrderMonth": "2024-12",
+      "Orders": 95,
+      "OTIF": 0.9157894736842105,
+      "OTIF_Strict": 0.9052631578947369,
+      "LateOrders": 8,
+      "Revenue": 27174.86,
+      "GrossProfit": 8960.57,
+      "OTIF_Strict_3M": 0.8987355508698668
+    },
+    {
+      "OrderMonth": "2025-01",
+      "Orders": 105,
+      "OTIF": 0.9428571428571428,
+      "OTIF_Strict": 0.9238095238095239,
+      "LateOrders": 6,
+      "Revenue": 28087.33,
+      "GrossProfit": 9614.44,
+      "OTIF_Strict_3M": 0.9155328183000456
+    },
+    {
+      "OrderMonth": "2025-02",
+      "Orders": 91,
+      "OTIF": 0.9560439560439561,
+      "OTIF_Strict": 0.9340659340659341,
+      "LateOrders": 4,
+      "Revenue": 27679.12,
+      "GrossProfit": 9586.75,
+      "OTIF_Strict_3M": 0.9210462052567316
+    },
+    {
+      "OrderMonth": "2025-03",
+      "Orders": 83,
+      "OTIF": 0.9156626506024096,
+      "OTIF_Strict": 0.9036144578313253,
+      "LateOrders": 7,
+      "Revenue": 21156.38,
+      "GrossProfit": 7371.84,
+      "OTIF_Strict_3M": 0.9204966385689278
+    },
+    {
+      "OrderMonth": "2025-04",
+      "Orders": 69,
+      "OTIF": 0.927536231884058,
+      "OTIF_Strict": 0.8695652173913043,
+      "LateOrders": 5,
+      "Revenue": 17610.02,
+      "GrossProfit": 6100.13,
+      "OTIF_Strict_3M": 0.902415203096188
+    },
+    {
+      "OrderMonth": "2025-05",
+      "Orders": 88,
+      "OTIF": 0.8295454545454546,
+      "OTIF_Strict": 0.8181818181818182,
+      "LateOrders": 15,
+      "Revenue": 24255.7,
+      "GrossProfit": 8043.9,
+      "OTIF_Strict_3M": 0.8637871644681493
+    },
+    {
+      "OrderMonth": "2025-06",
+      "Orders": 87,
+      "OTIF": 0.9195402298850575,
+      "OTIF_Strict": 0.8850574712643678,
+      "LateOrders": 7,
+      "Revenue": 23458.03,
+      "GrossProfit": 7978.88,
+      "OTIF_Strict_3M": 0.8576015022791634
+    },
+    {
+      "OrderMonth": "2025-07",
+      "Orders": 89,
+      "OTIF": 0.898876404494382,
+      "OTIF_Strict": 0.8314606741573034,
+      "LateOrders": 9,
+      "Revenue": 25530.62,
+      "GrossProfit": 9022.37,
+      "OTIF_Strict_3M": 0.8448999878678297
+    },
+    {
+      "OrderMonth": "2025-08",
+      "Orders": 95,
+      "OTIF": 0.8947368421052632,
+      "OTIF_Strict": 0.8,
+      "LateOrders": 10,
+      "Revenue": 28832.38,
+      "GrossProfit": 10302.96,
+      "OTIF_Strict_3M": 0.8388393818072237
+    },
+    {
+      "OrderMonth": "2025-09",
+      "Orders": 85,
+      "OTIF": 0.9058823529411765,
+      "OTIF_Strict": 0.8705882352941177,
+      "LateOrders": 8,
+      "Revenue": 21663.43,
+      "GrossProfit": 7701.51,
+      "OTIF_Strict_3M": 0.8340163031504737
+    },
+    {
+      "OrderMonth": "2025-10",
+      "Orders": 106,
+      "OTIF": 0.9339622641509434,
+      "OTIF_Strict": 0.8867924528301887,
+      "LateOrders": 7,
+      "Revenue": 25837.63,
+      "GrossProfit": 8856.55,
+      "OTIF_Strict_3M": 0.8524602293747687
+    },
+    {
+      "OrderMonth": "2025-11",
+      "Orders": 89,
+      "OTIF": 0.9438202247191011,
+      "OTIF_Strict": 0.9213483146067416,
+      "LateOrders": 5,
+      "Revenue": 27238.49,
+      "GrossProfit": 9224.84,
+      "OTIF_Strict_3M": 0.892909667577016
+    },
+    {
+      "OrderMonth": "2025-12",
+      "Orders": 108,
+      "OTIF": 0.9074074074074074,
+      "OTIF_Strict": 0.8796296296296297,
+      "LateOrders": 10,
+      "Revenue": 27056.66,
+      "GrossProfit": 9151.27,
+      "OTIF_Strict_3M": 0.8959234656888534
+    }
+  ]
+}

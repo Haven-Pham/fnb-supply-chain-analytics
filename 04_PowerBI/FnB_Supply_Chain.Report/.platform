@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FnB_Supply_Chain"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e6c8308e-f2ac-4685-96b8-60e59f743f8b"
+  }
+}

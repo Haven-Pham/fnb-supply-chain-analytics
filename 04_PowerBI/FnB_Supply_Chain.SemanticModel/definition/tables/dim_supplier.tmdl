@@ -1,0 +1,107 @@
+table dim_supplier
+	lineageTag: 34d71be1-ad0d-4b64-9783-b78bf1b9f788
+
+	column SupplierID
+		dataType: string
+		isKey
+		lineageTag: e15eeeed-f4ce-4b6e-ab79-0e9519c2e453
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 56d50848-35e4-4ca2-8da1-a296bb68c35b
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierRegion
+		dataType: string
+		lineageTag: 7c12ef64-0126-4340-b20a-46aa0ae364c2
+		summarizeBy: none
+		sourceColumn: SupplierRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskTier
+		dataType: string
+		lineageTag: 492722e3-6a64-4e94-97d6-bd68c7113073
+		summarizeBy: none
+		sourceColumn: RiskTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedLeadTimeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: acb03ae7-7973-4567-975e-58bc55f684d4
+		summarizeBy: none
+		sourceColumn: PlannedLeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReliabilityPct
+		dataType: double
+		formatString: 0%
+		lineageTag: be87bd41-209e-4f2f-89aa-d81c8e7e2509
+		summarizeBy: none
+		sourceColumn: ReliabilityPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgDefectRate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f5029a13-d8f2-46dc-a019-7fd1fa3ab875
+		summarizeBy: none
+		sourceColumn: AvgDefectRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 9870fe8d-f7ce-447e-8c31-1f2576fcb9db
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 7716c2f5-22d8-4708-bf1d-4e00f65c5e12
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		lineageTag: e0051b9e-ee2c-4610-bf04-6663954dd088
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 1217b51a-3f79-4f18-812e-1a9aad635b29
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_supplier.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"SupplierID", type text}, {"SupplierName", type text}, {"SupplierRegion", type text}, {"RiskTier", type text}, {"PlannedLeadTimeDays", Int64.Type}, {"ReliabilityPct", type number}, {"AvgDefectRate", type number}, {"City", type text}, {"Country", type text}, {"Latitude", type number}, {"Longitude", type number}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

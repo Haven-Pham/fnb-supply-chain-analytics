@@ -1,0 +1,137 @@
+/// Calendar 2024-01-01 to 2026-01-31 (extended to cover Jan-2026 ship dates).
+table dim_date
+	lineageTag: 66e31d74-f44b-491e-ad66-d810af5753a0
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 1580bd3e-9690-4618-8fdb-646689a2f85e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a530b021-021a-4478-a20a-ad66fdcc55f6
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 88cc04d9-5715-4065-beff-c209bf2d8648
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		dataType: string
+		lineageTag: a903d004-6cde-4588-b9ac-79c26c44cf2e
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a942147-12bb-4f7e-91ed-fb16c6b03e86
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 94f8836d-f7b2-40bc-9af5-79f13524a34d
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 411a650f-6450-4935-b2ec-8c4778087941
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: MonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e1694c42-7f16-405f-9d40-f6846fee2c7a
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayOfWeekNo
+		dataType: int64
+		formatString: 0
+		lineageTag: ec305f1f-3c67-43a0-b11f-05944ea5be4f
+		summarizeBy: none
+		sourceColumn: DayOfWeekNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 6ceba4d3-8088-4d20-a0ca-63591eae3652
+		summarizeBy: none
+		sourceColumn: DayName
+		sortByColumn: DayOfWeekNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 172e622d-044f-489b-bb75-89f665c695c9
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsSummer
+		dataType: int64
+		formatString: 0
+		lineageTag: a5edcc2b-8948-4560-9fb1-684d69c342a6
+		summarizeBy: none
+		sourceColumn: IsSummer
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDecemberPeak
+		dataType: int64
+		formatString: 0
+		lineageTag: 3176512a-6738-49d0-b616-53fcc06896c8
+		summarizeBy: none
+		sourceColumn: IsDecemberPeak
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_date.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"YearQuarter", type text}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"YearMonth", type text}, {"MonthStart", type date}, {"DayOfWeekNo", Int64.Type}, {"DayName", type text}, {"IsWeekend", Int64.Type}, {"IsSummer", Int64.Type}, {"IsDecemberPeak", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

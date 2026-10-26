@@ -1,0 +1,97 @@
+table dim_product
+	lineageTag: fd37d455-91ee-4d72-9cfb-31b59dfff10e
+
+	column ProductID
+		dataType: string
+		isKey
+		lineageTag: 72163670-3ac4-4f7e-a733-31b03cdc4f64
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 5e9d8090-a7ef-4e67-b918-78849b196ee3
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 5e8527ab-cab1-461d-b9ed-27dd6dadf82d
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: ec1b8d6c-826e-4a2e-94ab-c1a9e26fdbcf
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 739ffe03-b4d0-4c85-aa2d-b112bc662bbe
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShelfLifeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 40831cea-8561-46d6-99d0-dc5328f4b67c
+		summarizeBy: none
+		sourceColumn: ShelfLifeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageType
+		dataType: string
+		lineageTag: 8337f185-f1b9-4c4d-b8c9-ec163bf2aa19
+		summarizeBy: none
+		sourceColumn: StorageType
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitWeightKg
+		dataType: double
+		lineageTag: 3f18f667-2073-4e6f-9a91-c36d7666ba4e
+		summarizeBy: none
+		sourceColumn: UnitWeightKg
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: double
+		lineageTag: b52a8ced-d754-4836-8077-960dc41668b6
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: double
+		lineageTag: 87a6276c-66c9-43de-8f36-b27a55c194de
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_product.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"ProductID", type text}, {"Category", type text}, {"Subcategory", type text}, {"Brand", type text}, {"ProductName", type text}, {"ShelfLifeDays", Int64.Type}, {"StorageType", type text}, {"UnitWeightKg", type number}, {"ListPrice", type number}, {"StandardCost", type number}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

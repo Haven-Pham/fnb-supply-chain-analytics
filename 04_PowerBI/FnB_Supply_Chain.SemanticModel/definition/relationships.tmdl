@@ -1,0 +1,41 @@
+relationship 613df480-f783-4b34-91b3-6f6a5be84268
+	fromColumn: fact_orders.OrderDate
+	toColumn: dim_date.Date
+
+relationship 1fa038a4-8c62-437b-8838-6cb47dfed298
+	isActive: false
+	fromColumn: fact_orders.ShipDate
+	toColumn: dim_date.Date
+
+relationship 4e4218f1-032d-4427-bdd9-96733bae7451
+	fromColumn: fact_orders.ProductID
+	toColumn: dim_product.ProductID
+
+relationship a54cf324-2f90-4736-9273-e9bf3a2a2f47
+	fromColumn: fact_orders.CustomerID
+	toColumn: dim_customer.CustomerID
+
+relationship c41fb8bb-fec8-4775-a358-9dd475474348
+	fromColumn: fact_orders.SupplierID
+	toColumn: dim_supplier.SupplierID
+
+relationship 1c8960f4-b91a-467f-9c53-6ebd70e232ff
+	fromColumn: fact_orders.WarehouseID
+	toColumn: dim_warehouse.WarehouseID
+
+relationship 0d6d791e-2fb6-4633-aef0-01311d17e9ab
+	fromColumn: fact_orders.Channel
+	toColumn: dim_channel.Channel
+
+relationship fa1f0943-25b7-44b1-bce2-d80c7981f788
+	fromColumn: fact_inventory.SnapshotMonth
+	toColumn: dim_date.Date
+
+relationship 1d0e693a-0383-43bd-887a-b7f13f7e086c
+	fromColumn: fact_inventory.ProductID
+	toColumn: dim_product.ProductID
+
+relationship ab7998a3-7636-463c-a2c6-08814cf2c143
+	fromColumn: fact_inventory.WarehouseID
+	toColumn: dim_warehouse.WarehouseID
+
