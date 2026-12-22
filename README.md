@@ -7,6 +7,8 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-haven--portfolio02-0EA5E9?style=flat-square&logo=vercel&logoColor=white)](https://haven-portfolio02.vercel.app/?scroll=projects)
 [![GitHub](https://img.shields.io/badge/More%20projects-Haven--Pham-181717?style=flat-square&logo=github)](https://github.com/Haven-Pham)
 
+[繁體中文摘要](#繁體中文摘要)
+
 > **TL;DR:** Strict OTIF is **89.4% vs a 95% target** and falling. Two suppliers handle 26% of orders but cause **55% of late orders**, and **$64.0K (10.6%) of revenue** was delivered late or short. Five costed actions recover about **+4 pp OTIF**.
 
 ![Executive Overview](04_PowerBI/screenshots/1_Executive_Overview.png)
@@ -95,6 +97,10 @@ The data reconciles to the cent (0 nulls, 0 duplicate keys, 0 orphans; Revenue, 
 ## 📁 8. Data
 
 NordFresh Distribution is a **fictional company**. The dataset is an educational case dataset supplied with the course brief; no employer data is used.
+
+## 繁體中文摘要
+
+本專案分析一家虛構食品飲料經銷商的 2,200 筆訂單與 5,040 筆每月庫存紀錄，找出供應鏈的問題與其成本。原始資料將 69 筆缺貨訂單仍計為 OTIF 達成；改以「準時且未缺貨」嚴格計算後，OTIF 為 89.4%，低於 95% 的目標。兩家供應商僅占 26% 的訂單，卻造成 55% 的延遲訂單；若兩家皆改善至 95%，整體 OTIF 可提升至約 93.5%。此外，88% 的延遲訂單僅晚 1–3 天，而承諾日期完全沒有緩衝。成果包含 Python 分析、37 個 DAX 量值的 Power BI 儀表板與主管簡報。
 
 ---
 *Project by **Pham Hong Hieu (Haven)**, supply chain & data analyst. See the full portfolio at [haven-portfolio02.vercel.app](https://haven-portfolio02.vercel.app) and other work on [GitHub](https://github.com/Haven-Pham).* 🖋️
