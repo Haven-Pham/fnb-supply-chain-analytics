@@ -1,5 +1,7 @@
 # 🥬 F&B Supply Chain Analytics: NordFresh Distribution Case Study
 
+![Animated illustration: Suppliers, OTIF clock, Power BI dashboard](https://raw.githubusercontent.com/Haven-Pham/Haven-Pham/main/assets/scenes/fnb-supply-chain-analytics.svg)
+
 [![Python](https://img.shields.io/badge/Python-pandas%20·%20plotly-3776AB?style=flat-square&logo=python&logoColor=white)](03_Python/FnB_Supply_Chain_Analysis.ipynb)
 [![Power BI](https://img.shields.io/badge/Power%20BI-37%20DAX%20measures-F2C811?style=flat-square&logo=powerbi&logoColor=black)](04_PowerBI/PowerBI_Build_Guide.md)
 [![Portfolio](https://img.shields.io/badge/Portfolio-haven--portfolio02-0EA5E9?style=flat-square&logo=vercel&logoColor=white)](https://haven-portfolio02.vercel.app/?scroll=projects)
